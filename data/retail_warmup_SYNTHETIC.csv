@@ -1,0 +1,9 @@
+invoice,product,quantity,unit_price_gbp,country
+INV001,Tea set,2,15.0,UK
+INV002,Notebook,1,9.5,UK
+INV003,Tea set,4,15.0,France
+INV004,Pen pack,3,4.0,UK
+INV005,Notebook,1,9.5,Kenya
+INV006,Tea set,-1,15.0,UK
+INV007,Pen pack,5,4.0,UK
+INV008,Notebook,2,9.5,France
