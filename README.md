@@ -15,7 +15,7 @@ Three measurable analytical questions:
    source .venv/Scripts/activate
    ```
 2. `pip install -r requirements.txt`
-3. Open `class_01_eda_fundamentals/eda_investigation.ipynb` from the repository root.
+3. Open `day1/eda_investigation.ipynb` from the repository root.
 4. Run all cells from top to bottom.
 
 ## Evidence-based findings
@@ -26,4 +26,4 @@ Three measurable analytical questions:
 ## GitHub PR
 - Branch: `feature/week12-class01-eda`
 - PR URL: https://github.com
-- Reviewers should examine `class_01_eda_fundamentals/eda_investigation.ipynb` (schema/quality audit, grouped summary statistics, and 3 distinct charts: histogram, grouped boxplot, and scatter plot), `data/`, `requirements.txt`, and `README.md`.
+- Reviewers should examine `day1/eda_investigation.ipynb` (schema/quality audit, grouped summary statistics, and 3 distinct charts: histogram, grouped boxplot, and scatter plot), `data/`, `requirements.txt`, and `README.md`.
