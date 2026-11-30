@@ -3,3 +3,4 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 .DS_Store
+week12_c1_src/
