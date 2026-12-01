@@ -1,29 +1,26 @@
-# Week 12 Class 1 — Wine chemistry EDA
+# Week 12 Class 2 EDA
 
-## Question and context
-This exploratory data analysis profiles `data/uci_wine_public.csv` (`178` wine samples across `3` Italian cultivars: `target` classes `0`, `1`, and `2`, with `13` chemical measurements per sample and synthetic row IDs `sample_id`). No predictive model is trained and no causal claims are made.
+## Questions
+- **Univariate 1 (`target`):** What are the center, spread, and distribution shape of the quantitative disease progression response (`target`) across all `442` records?
+- **Univariate 2 (`bmi`):** How is standardized body mass index (`bmi`) distributed across the sample, and are there extreme high or low tail observations?
+- **Bivariate 1 (`bmi` vs. `target`):** How strongly does standardized `bmi` co-vary with `target`, and does the relationship appear linear or curved?
+- **Bivariate 2 (`bp` vs. `target` & `s5` vs. `target`):** How does standardized blood pressure (`bp`) relate to `target`, and how does its pattern compare with `s5` (log serum triglycerides) in terms of linearity?
 
-Three measurable analytical questions:
-1. How do the median, mean, and interquartile range of `alcohol` (% ABV) and `proline` (mg/L) differ across cultivar classes `0`, `1`, and `2`?
-2. What is the distribution shape, spread, and outlier behavior of `color_intensity` (optical absorbance units) across the three cultivar classes?
-3. How strongly are `total_phenols` and `flavanoids` linearly correlated across all `178` samples, and how do the three cultivar classes cluster along those two phenolic features?
+## Dataset
+Source: scikit-learn diabetes (`load_diabetes`, `data/diabetes_PUBLIC_unmodified.csv`), public educational research data (`442` records, `10` predictors already mean-centered and L2-scaled). Exploratory analysis only; no causal or clinical interpretation.
 
-## Run
-1. Create/activate a Python virtual environment:
-   ```bash
-   python -m venv .venv
-   source .venv/Scripts/activate
-   ```
-2. `pip install -r requirements.txt`
-3. Open `class_01_eda_fundamentals/eda_investigation.ipynb` from the repository root.
-4. Run all cells from top to bottom.
+## Findings with evidence
+1. **Right-skewed spread in `target` (`Univariate 1`):** Across `442` records, `target` has `mean = 152.13` (`SD = 77.09`) and a lower `median = 140.50` (`IQR = 124.50`, range `25.0` to `346.0`), showing moderate right skew with an upper tail above `250`.
+2. **Mild upper tail in standardized `bmi` (`Univariate 2`):** Pre-standardized `bmi` is centered at `mean = 0.0000` (`SD = 0.0476`) with `median = -0.0073` (`IQR = 0.0655`, range `-0.0903` to `+0.1706`), showing a symmetric bulk with a few high-BMI outliers.
+3. **Positive linear association for `bmi` (`r = 0.5865`) and weaker association for `bp` (`r = 0.4415`) (`Bivariate 1 & 2`):** `bmi` exhibits a moderately strong positive correlation with `target` (`Pearson r = 0.5865`, `Spearman rho = 0.5613`, `R^2 = 0.344`), while `bp` is weaker (`Pearson r = 0.4415`, `Spearman rho = 0.4162`, `R^2 = 0.195`). Quadratic curves closely track the linear fits across the main data range, indicating an approximately linear trend with wide vertical scatter.
 
-## Evidence-based findings
-- **Alcohol & proline group differences:** Class `0` (`n=59`) has the highest median `alcohol` (`13.75%` ABV, `IQR = 0.65%`) and `proline` (`1095.0 mg/L`, `IQR = 300.0 mg/L`), while Class `1` (`n=71`) has the lowest (`12.29%` ABV and `495.0 mg/L`), with Class `2` (`n=48`) intermediate (`13.16%` ABV and `627.5 mg/L`). *Limitation:* Single-region observational data without vintage year or fermentation logs cannot isolate genetic vs. processing drivers.
-- **Color intensity spread in Class 2:** Class `2` records the highest median `color_intensity` (`7.55` absorbance units) and widest spread (`SD = 2.31`, `IQR = 3.74`), more than double Class `1`'s median (`2.90` units). *Limitation:* Storage duration and oxidation can elevate optical color intensity independently of fresh cultivar chemistry.
-- **Phenols and flavanoids association:** `total_phenols` and `flavanoids` show a strong positive linear correlation (`r = 0.865`) across all 178 samples, separating Class `0` (high) from Class `2` (low). *Limitation:* Because flavanoids are a chemical subset of total phenols, part-whole overlap contributes to the pooled correlation, and within-class correlation in Class `2` is weaker (`r = 0.240`).
+## Limitations
+1. **Association is not causation or clinical advice:** Positive correlations (`bmi` `r = 0.5865`, `bp` `r = 0.4415`) summarize statistical co-variation in a historical teaching dataset; they do not prove causal mechanisms or support individual health or medical decisions.
+2. **Pre-standardized predictors and omitted confounders:** All predictors are already standardized without raw clinical units (e.g., `kg/m^2` or `mmHg`), and the dataset omits treatment history, medications, diet, and socioeconomic variables that may confound pairwise patterns.
 
-## GitHub PR
-- Branch: `feature/week12-class01-eda`
-- PR URL: https://github.com
-- Reviewers should examine `class_01_eda_fundamentals/eda_investigation.ipynb` (schema/quality audit, grouped summary statistics, and 3 distinct charts: histogram, grouped boxplot, and scatter plot), `data/`, `requirements.txt`, and `README.md`.
+## How to run
+`python -m pip install -r requirements.txt` and open `day2/student_eda_STARTER.ipynb` in VS Code/Jupyter; select the `.venv` kernel and run all cells top-to-bottom.
+
+## Pull request
+- Branch: `feature/week12-class02-distributions` -> `main`
+- Repository: `https://github.com` (open PR from `feature/week12-class02-distributions` into `main`)
