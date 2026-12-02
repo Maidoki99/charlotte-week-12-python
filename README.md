@@ -1,29 +1,25 @@
-# Week 12 Class 1 — Wine chemistry EDA
+# Week 12 Class 3 • Multivariate EDA
 
-## Question and context
-This exploratory data analysis profiles `data/uci_wine_public.csv` (`178` wine samples across `3` Italian cultivars: `target` classes `0`, `1`, and `2`, with `13` chemical measurements per sample and synthetic row IDs `sample_id`). No predictive model is trained and no causal claims are made.
+## Purpose
+Investigate multivariate relationships, cultivar segmentation, and potential confounding / aggregation effects across the authentic scikit-learn Wine dataset (`178` samples, `13` chemical features, `3` cultivar classes) without making causal claims.
 
-Three measurable analytical questions:
-1. How do the median, mean, and interquartile range of `alcohol` (% ABV) and `proline` (mg/L) differ across cultivar classes `0`, `1`, and `2`?
-2. What is the distribution shape, spread, and outlier behavior of `color_intensity` (optical absorbance units) across the three cultivar classes?
-3. How strongly are `total_phenols` and `flavanoids` linearly correlated across all `178` samples, and how do the three cultivar classes cluster along those two phenolic features?
+## Dataset
+- **Source:** Authentic unmodified scikit-learn Wine dataset (`sklearn.datasets.load_wine(as_frame=True)`, saved at `data/wine_PUBLIC_unmodified.csv`, `178` rows × `14` columns, `0` missing values).
+- **Analytical Scope:** Observational chemical measurements across cultivars (`target` in `{0, 1, 2}`); descriptive and associative analysis only.
 
-## Run
-1. Create/activate a Python virtual environment:
-   ```bash
-   python -m venv .venv
-   source .venv/Scripts/activate
-   ```
-2. `pip install -r requirements.txt`
-3. Open `class_01_eda_fundamentals/eda_investigation.ipynb` from the repository root.
-4. Run all cells from top to bottom.
+## Key findings with evidence
+1. **Confounding / aggregation effect in `color_intensity` vs. `hue`:** Pooled across all `178` wines, `color_intensity` and `hue` show a moderately strong negative correlation (`pooled r = -0.5218`). Within cultivar groups, however, the linear slope disappears inside `Class 0` (`r = +0.0251`) and `Class 1` (`r = -0.0041`), while only `Class 2` (`r = -0.5656`, high color intensity `mean = 7.40`, low hue `mean = 0.68`) retains a negative slope.
+2. **Cultivar segmentation accounts for much of the `alcohol`–`proline` correlation:** Overall `alcohol` and `proline` correlate at `pooled r = 0.6437`, but within-class correlations drop to `r = 0.3606` (`Class 0`), `r = 0.1450` (`Class 1`), and `r = -0.1597` (`Class 2`). The pooled positive trend primarily reflects separation between high-alcohol/high-proline `Class 0` (`mean alcohol = 13.74%`, `mean proline = 1115.7 mg/L`) and lower-alcohol/lower-proline `Class 1` (`mean alcohol = 12.28%`, `mean proline = 519.5 mg/L`).
+3. **Positive `total_phenols`–`flavanoids` association persists in Classes 0 and 1:** `total_phenols` and `flavanoids` correlate strongly overall (`pooled r = 0.8646`) and within `Class 0` (`r = 0.5645`) and `Class 1` (`r = 0.7848`), while weakening inside `Class 2` (`r = 0.2395`), where both phenolic measures cluster at low levels.
 
-## Evidence-based findings
-- **Alcohol & proline group differences:** Class `0` (`n=59`) has the highest median `alcohol` (`13.75%` ABV, `IQR = 0.65%`) and `proline` (`1095.0 mg/L`, `IQR = 300.0 mg/L`), while Class `1` (`n=71`) has the lowest (`12.29%` ABV and `495.0 mg/L`), with Class `2` (`n=48`) intermediate (`13.16%` ABV and `627.5 mg/L`). *Limitation:* Single-region observational data without vintage year or fermentation logs cannot isolate genetic vs. processing drivers.
-- **Color intensity spread in Class 2:** Class `2` records the highest median `color_intensity` (`7.55` absorbance units) and widest spread (`SD = 2.31`, `IQR = 3.74`), more than double Class `1`'s median (`2.90` units). *Limitation:* Storage duration and oxidation can elevate optical color intensity independently of fresh cultivar chemistry.
-- **Phenols and flavanoids association:** `total_phenols` and `flavanoids` show a strong positive linear correlation (`r = 0.865`) across all 178 samples, separating Class `0` (high) from Class `2` (low). *Limitation:* Because flavanoids are a chemical subset of total phenols, part-whole overlap contributes to the pooled correlation, and within-class correlation in Class `2` is weaker (`r = 0.240`).
+## Limitations
+1. **Observational data cannot establish causation:** The dataset contains only observational chemical measurements without vineyard soil, climate, harvest year, or winemaking process records; evidence is insufficient to infer causal chemical pathways or production effects.
+2. **Unmeasured confounders and part-whole overlap:** Because flavanoids are a chemical subset of total phenols, part-whole overlap inflates their correlation, and modest per-class sample sizes (`n = 59, 71, 48`) limit within-group slope precision.
 
-## GitHub PR
-- Branch: `feature/week12-class01-eda`
-- PR URL: https://github.com
-- Reviewers should examine `class_01_eda_fundamentals/eda_investigation.ipynb` (schema/quality audit, grouped summary statistics, and 3 distinct charts: histogram, grouped boxplot, and scatter plot), `data/`, `requirements.txt`, and `README.md`.
+## Reproduction steps
+1. Install dependencies: `python -m pip install -r requirements.txt`
+2. Open `day3/multivariate_eda.ipynb` in VS Code or Jupyter using the `.venv` kernel and run all cells top-to-bottom (`jupyter nbconvert --to notebook --execute --inplace day3/multivariate_eda.ipynb`).
+
+## Pull request
+- Branch: `feature/week12-class03-multivariate` -> `main`
+- Repository: `https://github.com` (open PR from `feature/week12-class03-multivariate` into `main`)
