@@ -38,10 +38,10 @@
 
 **Two candidate KPIs and their exact definitions:**
 1. **Operational Uptime Availability (%):**
-   $$\text{Uptime Availability (\%)} = 100 \times \frac{\text{Count of active operating days } (\texttt{operating\_status} = \texttt{RUN})}{\text{Total logged well-days}}$$
-   *(For authentic Volve daily logs using on-stream hours: $100 \times \frac{\sum \texttt{ON\_STREAM\_HRS}}{24 \times \text{Total logged well-days}}$.)*
+   `Uptime Availability (%) = 100 * (Count of active operating days [operating_status == "RUN"] / Total logged well-days)`
+   *(For authentic Volve daily logs using on-stream hours: `100 * sum(ON_STREAM_HRS) / (24 * Total logged well-days)`.)*
 2. **Active-Day Water Cut (%):**
-   $$\text{Active-Day Water Cut (\%)} = 100 \times \frac{\texttt{water\_bpd}}{\texttt{oil\_bpd} + \texttt{water\_bpd}} \quad \text{evaluated strictly on } \texttt{operating\_status} = \texttt{RUN} \text{ days}$$
+   `Active-Day Water Cut (%) = 100 * water_bpd / (oil_bpd + water_bpd)` evaluated strictly on `operating_status == "RUN"` days
    *(Prevents `0/0` division and avoids diluting water-cut trends on zero-production shut-in days.)*
 
 **Constraints, risks and what cannot yet be concluded:**
