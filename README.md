@@ -34,4 +34,4 @@ If deployed in an AWS analytics pipeline, raw landing files (`S3` raw zone) shou
 
 ## GitHub Pull Request URL
 - Branch: `feature/week12-class05-capstone`
-- Pull Request: `<YOUR_PR_URL>`
+- Pull Request: `https://github.com`
